@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# personal handwriting data and generated fonts stay local unless you choose to publish them
+filled/
+build/
+fonts/
+.DS_Store

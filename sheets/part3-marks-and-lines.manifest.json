@@ -1,0 +1,697 @@
+{
+ "part": "part3-marks-and-lines",
+ "title": "Part 3: Marks and whole lines",
+ "page_size_pt": [
+  612,
+  792
+ ],
+ "geometry": {
+  "normal": {
+   "h": 54,
+   "baseline": 36,
+   "xh": 10,
+   "cap": 20
+  },
+  "tall": {
+   "h": 92,
+   "baseline": 60,
+   "xh": 10,
+   "cap": 20
+  }
+ },
+ "pages": [
+  {
+   "index": 0,
+   "rows": [
+    {
+     "key": "mk_check",
+     "ref": "\u2713",
+     "name": "check mark",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 284,
+     "xheight_y": 274,
+     "cap_y": 264,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 4,
+       "x": 332,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 5,
+       "x": 392,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 6,
+       "x": 452,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 7,
+       "x": 512,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mk_cross",
+     "ref": "\u2717",
+     "name": "wrong mark",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 338,
+     "xheight_y": 328,
+     "cap_y": 318,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 4,
+       "x": 332,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 5,
+       "x": 392,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mk_circle_s",
+     "ref": "\u25cb",
+     "name": "circle around 7",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "around",
+     "stub_text": "7",
+     "baseline_y": 416,
+     "xheight_y": 406,
+     "cap_y": 396,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 356,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "7",
+        "x": 117.55078125,
+        "right": 126.44921875,
+        "size": 16,
+        "baseline": 416
+       }
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 356,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "7",
+        "x": 177.55078125,
+        "right": 186.44921875,
+        "size": 16,
+        "baseline": 416
+       }
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 356,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "7",
+        "x": 237.55078125,
+        "right": 246.44921875,
+        "size": 16,
+        "baseline": 416
+       }
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 356,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "7",
+        "x": 297.55078125,
+        "right": 306.44921875,
+        "size": 16,
+        "baseline": 416
+       }
+      },
+      {
+       "i": 4,
+       "x": 332,
+       "y": 356,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "7",
+        "x": 357.55078125,
+        "right": 366.44921875,
+        "size": 16,
+        "baseline": 416
+       }
+      },
+      {
+       "i": 5,
+       "x": 392,
+       "y": 356,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "7",
+        "x": 417.55078125,
+        "right": 426.44921875,
+        "size": 16,
+        "baseline": 416
+       }
+      }
+     ]
+    },
+    {
+     "key": "mk_circle_m",
+     "ref": "\u25cb",
+     "name": "circle around 2x+3",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "around",
+     "stub_text": "2x+3",
+     "baseline_y": 508,
+     "xheight_y": 498,
+     "cap_y": 488,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 448,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "2x+3",
+        "x": 134.4296875,
+        "right": 169.5703125,
+        "size": 16,
+        "baseline": 508
+       }
+      },
+      {
+       "i": 1,
+       "x": 212,
+       "y": 448,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "2x+3",
+        "x": 254.4296875,
+        "right": 289.5703125,
+        "size": 16,
+        "baseline": 508
+       }
+      },
+      {
+       "i": 2,
+       "x": 332,
+       "y": 448,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "2x+3",
+        "x": 374.4296875,
+        "right": 409.5703125,
+        "size": 16,
+        "baseline": 508
+       }
+      },
+      {
+       "i": 3,
+       "x": 452,
+       "y": 448,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "2x+3",
+        "x": 494.4296875,
+        "right": 529.5703125,
+        "size": 16,
+        "baseline": 508
+       }
+      }
+     ]
+    },
+    {
+     "key": "mk_circle_l",
+     "ref": "\u25cb",
+     "name": "circle around x\u00b2\u22124x+3",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "around",
+     "stub_text": "x\u00b2\u22124x+3",
+     "baseline_y": 600,
+     "xheight_y": 590,
+     "cap_y": 580,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 540,
+       "w": 160,
+       "h": 92,
+       "stub": {
+        "text": "x\u00b2\u22124x+3",
+        "x": 143.09375,
+        "right": 200.90625,
+        "size": 16,
+        "baseline": 600
+       }
+      },
+      {
+       "i": 1,
+       "x": 252,
+       "y": 540,
+       "w": 160,
+       "h": 92,
+       "stub": {
+        "text": "x\u00b2\u22124x+3",
+        "x": 303.09375,
+        "right": 360.90625,
+        "size": 16,
+        "baseline": 600
+       }
+      },
+      {
+       "i": 2,
+       "x": 412,
+       "y": 540,
+       "w": 160,
+       "h": 92,
+       "stub": {
+        "text": "x\u00b2\u22124x+3",
+        "x": 463.09375,
+        "right": 520.90625,
+        "size": 16,
+        "baseline": 600
+       }
+      }
+     ]
+    },
+    {
+     "key": "mk_underline",
+     "ref": "",
+     "name": "underline x+1",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "around",
+     "stub_text": "x+1",
+     "baseline_y": 668,
+     "xheight_y": 658,
+     "cap_y": 648,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 632,
+       "w": 120,
+       "h": 54,
+       "stub": {
+        "text": "x+1",
+        "x": 138.87890625,
+        "right": 165.12109375,
+        "size": 16,
+        "baseline": 668
+       }
+      },
+      {
+       "i": 1,
+       "x": 212,
+       "y": 632,
+       "w": 120,
+       "h": 54,
+       "stub": {
+        "text": "x+1",
+        "x": 258.87890625,
+        "right": 285.12109375,
+        "size": 16,
+        "baseline": 668
+       }
+      },
+      {
+       "i": 2,
+       "x": 332,
+       "y": 632,
+       "w": 120,
+       "h": 54,
+       "stub": {
+        "text": "x+1",
+        "x": 378.87890625,
+        "right": 405.12109375,
+        "size": 16,
+        "baseline": 668
+       }
+      },
+      {
+       "i": 3,
+       "x": 452,
+       "y": 632,
+       "w": 120,
+       "h": 54,
+       "stub": {
+        "text": "x+1",
+        "x": 498.87890625,
+        "right": 525.12109375,
+        "size": 16,
+        "baseline": 668
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    {
+     "key": "line_01",
+     "kind": "line",
+     "text": "Good start! Check your signs.",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 126,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 154,
+     "cells": []
+    },
+    {
+     "key": "line_02",
+     "kind": "line",
+     "text": "Where did the 3 come from?",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 192,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 220,
+     "cells": []
+    },
+    {
+     "key": "line_03",
+     "kind": "line",
+     "text": "Show more work here, please.",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 258,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 286,
+     "cells": []
+    },
+    {
+     "key": "line_04",
+     "kind": "line",
+     "text": "-2 sign error     +1 setup     8/10",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 324,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 352,
+     "cells": []
+    },
+    {
+     "key": "line_05",
+     "kind": "line",
+     "text": "Careful: (x + h)\u00b2 is not x\u00b2 + h\u00b2",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 390,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 418,
+     "cells": []
+    },
+    {
+     "key": "line_06",
+     "kind": "line",
+     "text": "Units? 5 cm\u00b2",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 456,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 484,
+     "cells": []
+    },
+    {
+     "key": "line_07",
+     "kind": "line",
+     "text": "See me after class. Nice improvement!",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 522,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 550,
+     "cells": []
+    },
+    {
+     "key": "line_08",
+     "kind": "line",
+     "text": "Almost! Re-read the question.",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 588,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 616,
+     "cells": []
+    },
+    {
+     "key": "line_09",
+     "kind": "line",
+     "text": "f(x) = 3x\u00b2 \u2212 5x + 1",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 654,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 682,
+     "cells": []
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    {
+     "key": "line_10",
+     "kind": "line",
+     "text": "f'(x) = 6x \u2212 5     g(t) = sin t + cos t",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 72,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 100,
+     "cells": []
+    },
+    {
+     "key": "line_11",
+     "kind": "line",
+     "text": "\u222b (2x + 1) dx = x\u00b2 + x + C",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 138,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 166,
+     "cells": []
+    },
+    {
+     "key": "line_12",
+     "kind": "line",
+     "text": "e^x     ln x     \u03c0/2     \u03b8 = 30\u00b0",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 204,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 232,
+     "cells": []
+    },
+    {
+     "key": "line_13",
+     "kind": "line",
+     "text": "\u221a(x + 4) \u2265 0     |x \u2212 3| < 2     \u221b8 = 2",
+     "tall": false,
+     "rect": {
+      "x": 30,
+      "y": 270,
+      "w": 552,
+      "h": 50
+     },
+     "baseline_y": 298,
+     "cells": []
+    },
+    {
+     "key": "line_14",
+     "kind": "line",
+     "text": "Stacked fraction:  (x\u00b2 \u2212 4) over (x \u2212 2)",
+     "tall": true,
+     "rect": {
+      "x": 30,
+      "y": 336,
+      "w": 552,
+      "h": 84
+     },
+     "baseline_y": 374,
+     "cells": []
+    },
+    {
+     "key": "line_15",
+     "kind": "line",
+     "text": "Quadratic formula:  x = (\u2212b \u00b1 \u221a(b\u00b2 \u2212 4ac)) over 2a",
+     "tall": true,
+     "rect": {
+      "x": 30,
+      "y": 436,
+      "w": 552,
+      "h": 84
+     },
+     "baseline_y": 474,
+     "cells": []
+    },
+    {
+     "key": "line_16",
+     "kind": "line",
+     "text": "Limit:  lim as x\u21922 of (x\u00b2 \u2212 4) over (x \u2212 2) = 4",
+     "tall": true,
+     "rect": {
+      "x": 30,
+      "y": 536,
+      "w": 552,
+      "h": 84
+     },
+     "baseline_y": 574,
+     "cells": []
+    }
+   ]
+  }
+ ]
+}

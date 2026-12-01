@@ -1,0 +1,3251 @@
+{
+ "part": "part2-math",
+ "title": "Part 2: Math",
+ "page_size_pt": [
+  612,
+  792
+ ],
+ "geometry": {
+  "normal": {
+   "h": 54,
+   "baseline": 36,
+   "xh": 10,
+   "cap": 20
+  },
+  "tall": {
+   "h": 92,
+   "baseline": 60,
+   "xh": 10,
+   "cap": 20
+  }
+ },
+ "pages": [
+  {
+   "index": 0,
+   "rows": [
+    {
+     "key": "mv_x",
+     "ref": "x",
+     "name": "x variable",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 284,
+     "xheight_y": 274,
+     "cap_y": 264,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 4,
+       "x": 306,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 5,
+       "x": 366,
+       "y": 248,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mv_y",
+     "ref": "y",
+     "name": "optional",
+     "kind": "normal",
+     "optional": true,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 338,
+     "xheight_y": 328,
+     "cap_y": 318,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mv_z",
+     "ref": "z",
+     "name": "optional",
+     "kind": "normal",
+     "optional": true,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 338,
+     "xheight_y": 328,
+     "cap_y": 318,
+     "cells": [
+      {
+       "i": 0,
+       "x": 342,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 402,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 462,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 522,
+       "y": 302,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mv_t",
+     "ref": "t",
+     "name": "optional",
+     "kind": "normal",
+     "optional": true,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 392,
+     "xheight_y": 382,
+     "cap_y": 372,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 356,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 356,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 356,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 356,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mv_e",
+     "ref": "e",
+     "name": "optional",
+     "kind": "normal",
+     "optional": true,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 392,
+     "xheight_y": 382,
+     "cap_y": 372,
+     "cells": [
+      {
+       "i": 0,
+       "x": 342,
+       "y": 356,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 402,
+       "y": 356,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 462,
+       "y": 356,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 522,
+       "y": 356,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mv_n",
+     "ref": "n",
+     "name": "optional",
+     "kind": "normal",
+     "optional": true,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 446,
+     "xheight_y": 436,
+     "cap_y": 426,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 410,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 410,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 410,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 410,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mv_k",
+     "ref": "k",
+     "name": "optional",
+     "kind": "normal",
+     "optional": true,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 446,
+     "xheight_y": 436,
+     "cap_y": 426,
+     "cells": [
+      {
+       "i": 0,
+       "x": 342,
+       "y": 410,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 402,
+       "y": 410,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 462,
+       "y": 410,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 522,
+       "y": 410,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "mv_a",
+     "ref": "a",
+     "name": "optional",
+     "kind": "normal",
+     "optional": true,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 500,
+     "xheight_y": 490,
+     "cap_y": 480,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 464,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 464,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 464,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 464,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "g_pi",
+     "ref": "\u03c0",
+     "name": "pi",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 584,
+     "xheight_y": 574,
+     "cap_y": 564,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 548,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 548,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 548,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 548,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 4,
+       "x": 306,
+       "y": 548,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 5,
+       "x": 366,
+       "y": 548,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "g_theta",
+     "ref": "\u03b8",
+     "name": "theta",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 638,
+     "xheight_y": 628,
+     "cap_y": 618,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 602,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 602,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 602,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 602,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "g_delta_u",
+     "ref": "\u0394",
+     "name": "Delta",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 638,
+     "xheight_y": 628,
+     "cap_y": 618,
+     "cells": [
+      {
+       "i": 0,
+       "x": 342,
+       "y": 602,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 402,
+       "y": 602,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 462,
+       "y": 602,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 522,
+       "y": 602,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "g_sigma_u",
+     "ref": "\u03a3",
+     "name": "Sigma",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 692,
+     "xheight_y": 682,
+     "cap_y": 672,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 656,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 656,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 656,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 656,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "g_infty",
+     "ref": "\u221e",
+     "name": "infinity",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 692,
+     "xheight_y": 682,
+     "cap_y": 672,
+     "cells": [
+      {
+       "i": 0,
+       "x": 342,
+       "y": 656,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 402,
+       "y": 656,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 462,
+       "y": 656,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 522,
+       "y": 656,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "rows": [
+    {
+     "key": "g_delta_l",
+     "ref": "\u03b4",
+     "name": "delta",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 92,
+     "xheight_y": 82,
+     "cap_y": 72,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 56,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 56,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 56,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_pm",
+     "ref": "\u00b1",
+     "name": "plus/minus",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 200,
+     "xheight_y": 190,
+     "cap_y": 180,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_cdot",
+     "ref": "\u00b7",
+     "name": "dot (times)",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 200,
+     "xheight_y": 190,
+     "cap_y": 180,
+     "cells": [
+      {
+       "i": 0,
+       "x": 282,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 342,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 402,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 462,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_div",
+     "ref": "\u00f7",
+     "name": "divide",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 254,
+     "xheight_y": 244,
+     "cap_y": 234,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 218,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 218,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 218,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_neq",
+     "ref": "\u2260",
+     "name": "not equal",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 254,
+     "xheight_y": 244,
+     "cap_y": 234,
+     "cells": [
+      {
+       "i": 0,
+       "x": 282,
+       "y": 218,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 342,
+       "y": 218,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 402,
+       "y": 218,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_approx",
+     "ref": "\u2248",
+     "name": "approx",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 308,
+     "xheight_y": 298,
+     "cap_y": 288,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 272,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 272,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 272,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_leq",
+     "ref": "\u2264",
+     "name": "less/equal",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 308,
+     "xheight_y": 298,
+     "cap_y": 288,
+     "cells": [
+      {
+       "i": 0,
+       "x": 282,
+       "y": 272,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 342,
+       "y": 272,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 402,
+       "y": 272,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 462,
+       "y": 272,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_geq",
+     "ref": "\u2265",
+     "name": "greater/eq",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 362,
+     "xheight_y": 352,
+     "cap_y": 342,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 326,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 326,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 326,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 326,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_arrow",
+     "ref": "\u2192",
+     "name": "arrow",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 416,
+     "xheight_y": 406,
+     "cap_y": 396,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 380,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 380,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 380,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 380,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 4,
+       "x": 306,
+       "y": 380,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_implies",
+     "ref": "\u21d2",
+     "name": "implies",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 416,
+     "xheight_y": 406,
+     "cap_y": 396,
+     "cells": [
+      {
+       "i": 0,
+       "x": 402,
+       "y": 380,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 462,
+       "y": 380,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 522,
+       "y": 380,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_therefore",
+     "ref": "\u2234",
+     "name": "therefore",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 470,
+     "xheight_y": 460,
+     "cap_y": 450,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 434,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 434,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 434,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_up",
+     "ref": "\u2191",
+     "name": "up",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 470,
+     "xheight_y": 460,
+     "cap_y": 450,
+     "cells": [
+      {
+       "i": 0,
+       "x": 282,
+       "y": 434,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 342,
+       "y": 434,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 402,
+       "y": 434,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_down",
+     "ref": "\u2193",
+     "name": "down",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 524,
+     "xheight_y": 514,
+     "cap_y": 504,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 488,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 488,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 488,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_union",
+     "ref": "\u222a",
+     "name": "union",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 524,
+     "xheight_y": 514,
+     "cap_y": 504,
+     "cells": [
+      {
+       "i": 0,
+       "x": 282,
+       "y": 488,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 342,
+       "y": 488,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 402,
+       "y": 488,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "o_prime",
+     "ref": "\u2032",
+     "name": "prime f'(x)",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 578,
+     "xheight_y": 568,
+     "cap_y": 558,
+     "cells": [
+      {
+       "i": 0,
+       "x": 66,
+       "y": 542,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 126,
+       "y": 542,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 186,
+       "y": 542,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 246,
+       "y": 542,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      },
+      {
+       "i": 4,
+       "x": 306,
+       "y": 542,
+       "w": 60,
+       "h": 54,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "big_integral",
+     "ref": "\u222b",
+     "name": "integral",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 710,
+     "xheight_y": 700,
+     "cap_y": 690,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 650,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 650,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 650,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 650,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 4,
+       "x": 332,
+       "y": 650,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 5,
+       "x": 392,
+       "y": 650,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "rows": [
+    {
+     "key": "big_bar",
+     "ref": "|",
+     "name": "abs value bar",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 116,
+     "xheight_y": 106,
+     "cap_y": 96,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 56,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 56,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 56,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 56,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 4,
+       "x": 332,
+       "y": 56,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 5,
+       "x": 392,
+       "y": 56,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "big_lparen",
+     "ref": "(",
+     "name": "tall (",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 208,
+     "xheight_y": 198,
+     "cap_y": 188,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 148,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 148,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 148,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 148,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "big_rparen",
+     "ref": ")",
+     "name": "tall )",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 300,
+     "xheight_y": 290,
+     "cap_y": 280,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 240,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 240,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 240,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 240,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "frac_short",
+     "ref": "\u2500",
+     "name": "fraction bar",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 392,
+     "xheight_y": 382,
+     "cap_y": 372,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 332,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 332,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 332,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 332,
+       "w": 60,
+       "h": 92,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "frac_long",
+     "ref": "\u2500\u2500",
+     "name": "long fraction bar",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "",
+     "stub_text": "",
+     "baseline_y": 484,
+     "xheight_y": 474,
+     "cap_y": 464,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 424,
+       "w": 120,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 1,
+       "x": 212,
+       "y": 424,
+       "w": 120,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 2,
+       "x": 332,
+       "y": 424,
+       "w": 120,
+       "h": 92,
+       "stub": null
+      },
+      {
+       "i": 3,
+       "x": 452,
+       "y": 424,
+       "w": 120,
+       "h": 92,
+       "stub": null
+      }
+     ]
+    },
+    {
+     "key": "root_s",
+     "ref": "\u221a",
+     "name": "root over 9",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "around",
+     "stub_text": "9",
+     "baseline_y": 576,
+     "xheight_y": 566,
+     "cap_y": 556,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 516,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "9",
+        "x": 117.55078125,
+        "right": 126.44921875,
+        "size": 16,
+        "baseline": 576
+       }
+      },
+      {
+       "i": 1,
+       "x": 152,
+       "y": 516,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "9",
+        "x": 177.55078125,
+        "right": 186.44921875,
+        "size": 16,
+        "baseline": 576
+       }
+      },
+      {
+       "i": 2,
+       "x": 212,
+       "y": 516,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "9",
+        "x": 237.55078125,
+        "right": 246.44921875,
+        "size": 16,
+        "baseline": 576
+       }
+      },
+      {
+       "i": 3,
+       "x": 272,
+       "y": 516,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "9",
+        "x": 297.55078125,
+        "right": 306.44921875,
+        "size": 16,
+        "baseline": 576
+       }
+      },
+      {
+       "i": 4,
+       "x": 332,
+       "y": 516,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "9",
+        "x": 357.55078125,
+        "right": 366.44921875,
+        "size": 16,
+        "baseline": 576
+       }
+      },
+      {
+       "i": 5,
+       "x": 392,
+       "y": 516,
+       "w": 60,
+       "h": 92,
+       "stub": {
+        "text": "9",
+        "x": 417.55078125,
+        "right": 426.44921875,
+        "size": 16,
+        "baseline": 576
+       }
+      }
+     ]
+    },
+    {
+     "key": "root_m",
+     "ref": "\u221a",
+     "name": "root over x+1",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "around",
+     "stub_text": "x+1",
+     "baseline_y": 668,
+     "xheight_y": 658,
+     "cap_y": 648,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 608,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "x+1",
+        "x": 138.87890625,
+        "right": 165.12109375,
+        "size": 16,
+        "baseline": 668
+       }
+      },
+      {
+       "i": 1,
+       "x": 212,
+       "y": 608,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "x+1",
+        "x": 258.87890625,
+        "right": 285.12109375,
+        "size": 16,
+        "baseline": 668
+       }
+      },
+      {
+       "i": 2,
+       "x": 332,
+       "y": 608,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "x+1",
+        "x": 378.87890625,
+        "right": 405.12109375,
+        "size": 16,
+        "baseline": 668
+       }
+      },
+      {
+       "i": 3,
+       "x": 452,
+       "y": 608,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "x+1",
+        "x": 498.87890625,
+        "right": 525.12109375,
+        "size": 16,
+        "baseline": 668
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "rows": [
+    {
+     "key": "cuberoot_m",
+     "ref": "\u221b",
+     "name": "cube root x+1",
+     "kind": "tall",
+     "optional": false,
+     "stub_mode": "around",
+     "stub_text": "x+1",
+     "baseline_y": 116,
+     "xheight_y": 106,
+     "cap_y": 96,
+     "cells": [
+      {
+       "i": 0,
+       "x": 92,
+       "y": 56,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "x+1",
+        "x": 138.87890625,
+        "right": 165.12109375,
+        "size": 16,
+        "baseline": 116
+       }
+      },
+      {
+       "i": 1,
+       "x": 212,
+       "y": 56,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "x+1",
+        "x": 258.87890625,
+        "right": 285.12109375,
+        "size": 16,
+        "baseline": 116
+       }
+      },
+      {
+       "i": 2,
+       "x": 332,
+       "y": 56,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "x+1",
+        "x": 378.87890625,
+        "right": 405.12109375,
+        "size": 16,
+        "baseline": 116
+       }
+      },
+      {
+       "i": 3,
+       "x": 452,
+       "y": 56,
+       "w": 120,
+       "h": 92,
+       "stub": {
+        "text": "x+1",
+        "x": 498.87890625,
+        "right": 525.12109375,
+        "size": 16,
+        "baseline": 116
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_0",
+     "ref": "0",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 238,
+     "xheight_y": 228,
+     "cap_y": 218,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 202,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 238
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 202,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 238
+       }
+      },
+      {
+       "i": 2,
+       "x": 194,
+       "y": 202,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 202,
+        "right": 210.0,
+        "size": 16,
+        "baseline": 238
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_1",
+     "ref": "1",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 238,
+     "xheight_y": 228,
+     "cap_y": 218,
+     "cells": [
+      {
+       "i": 0,
+       "x": 298,
+       "y": 202,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 238
+       }
+      },
+      {
+       "i": 1,
+       "x": 358,
+       "y": 202,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 366,
+        "right": 374.0,
+        "size": 16,
+        "baseline": 238
+       }
+      },
+      {
+       "i": 2,
+       "x": 418,
+       "y": 202,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 426,
+        "right": 434.0,
+        "size": 16,
+        "baseline": 238
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_2",
+     "ref": "2",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 292,
+     "xheight_y": 282,
+     "cap_y": 272,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 256,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 292
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 256,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 292
+       }
+      },
+      {
+       "i": 2,
+       "x": 194,
+       "y": 256,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 202,
+        "right": 210.0,
+        "size": 16,
+        "baseline": 292
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_3",
+     "ref": "3",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 292,
+     "xheight_y": 282,
+     "cap_y": 272,
+     "cells": [
+      {
+       "i": 0,
+       "x": 298,
+       "y": 256,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 292
+       }
+      },
+      {
+       "i": 1,
+       "x": 358,
+       "y": 256,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 366,
+        "right": 374.0,
+        "size": 16,
+        "baseline": 292
+       }
+      },
+      {
+       "i": 2,
+       "x": 418,
+       "y": 256,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 426,
+        "right": 434.0,
+        "size": 16,
+        "baseline": 292
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_4",
+     "ref": "4",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 346,
+     "xheight_y": 336,
+     "cap_y": 326,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 310,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 346
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 310,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 346
+       }
+      },
+      {
+       "i": 2,
+       "x": 194,
+       "y": 310,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 202,
+        "right": 210.0,
+        "size": 16,
+        "baseline": 346
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_5",
+     "ref": "5",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 346,
+     "xheight_y": 336,
+     "cap_y": 326,
+     "cells": [
+      {
+       "i": 0,
+       "x": 298,
+       "y": 310,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 346
+       }
+      },
+      {
+       "i": 1,
+       "x": 358,
+       "y": 310,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 366,
+        "right": 374.0,
+        "size": 16,
+        "baseline": 346
+       }
+      },
+      {
+       "i": 2,
+       "x": 418,
+       "y": 310,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 426,
+        "right": 434.0,
+        "size": 16,
+        "baseline": 346
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_6",
+     "ref": "6",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 400,
+     "xheight_y": 390,
+     "cap_y": 380,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 364,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 400
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 364,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 400
+       }
+      },
+      {
+       "i": 2,
+       "x": 194,
+       "y": 364,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 202,
+        "right": 210.0,
+        "size": 16,
+        "baseline": 400
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_7",
+     "ref": "7",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 400,
+     "xheight_y": 390,
+     "cap_y": 380,
+     "cells": [
+      {
+       "i": 0,
+       "x": 298,
+       "y": 364,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 400
+       }
+      },
+      {
+       "i": 1,
+       "x": 358,
+       "y": 364,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 366,
+        "right": 374.0,
+        "size": 16,
+        "baseline": 400
+       }
+      },
+      {
+       "i": 2,
+       "x": 418,
+       "y": 364,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 426,
+        "right": 434.0,
+        "size": 16,
+        "baseline": 400
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_8",
+     "ref": "8",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 454,
+     "xheight_y": 444,
+     "cap_y": 434,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 418,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 454
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 418,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 454
+       }
+      },
+      {
+       "i": 2,
+       "x": 194,
+       "y": 418,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 202,
+        "right": 210.0,
+        "size": 16,
+        "baseline": 454
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_9",
+     "ref": "9",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 454,
+     "xheight_y": 444,
+     "cap_y": 434,
+     "cells": [
+      {
+       "i": 0,
+       "x": 298,
+       "y": 418,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 454
+       }
+      },
+      {
+       "i": 1,
+       "x": 358,
+       "y": 418,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 366,
+        "right": 374.0,
+        "size": 16,
+        "baseline": 454
+       }
+      },
+      {
+       "i": 2,
+       "x": 418,
+       "y": 418,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 426,
+        "right": 434.0,
+        "size": 16,
+        "baseline": 454
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_n",
+     "ref": "n",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 508,
+     "xheight_y": 498,
+     "cap_y": 488,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 472,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 508
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 472,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 508
+       }
+      },
+      {
+       "i": 2,
+       "x": 194,
+       "y": 472,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 202,
+        "right": 210.0,
+        "size": 16,
+        "baseline": 508
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_x",
+     "ref": "x",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 508,
+     "xheight_y": 498,
+     "cap_y": 488,
+     "cells": [
+      {
+       "i": 0,
+       "x": 298,
+       "y": 472,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 508
+       }
+      },
+      {
+       "i": 1,
+       "x": 358,
+       "y": 472,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 366,
+        "right": 374.0,
+        "size": 16,
+        "baseline": 508
+       }
+      },
+      {
+       "i": 2,
+       "x": 418,
+       "y": 472,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 426,
+        "right": 434.0,
+        "size": 16,
+        "baseline": 508
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_y",
+     "ref": "y",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 562,
+     "xheight_y": 552,
+     "cap_y": 542,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 526,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 562
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 526,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 562
+       }
+      },
+      {
+       "i": 2,
+       "x": 194,
+       "y": 526,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 202,
+        "right": 210.0,
+        "size": 16,
+        "baseline": 562
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_t",
+     "ref": "t",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 562,
+     "xheight_y": 552,
+     "cap_y": 542,
+     "cells": [
+      {
+       "i": 0,
+       "x": 298,
+       "y": 526,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 562
+       }
+      },
+      {
+       "i": 1,
+       "x": 358,
+       "y": 526,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 366,
+        "right": 374.0,
+        "size": 16,
+        "baseline": 562
+       }
+      },
+      {
+       "i": 2,
+       "x": 418,
+       "y": 526,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 426,
+        "right": 434.0,
+        "size": 16,
+        "baseline": 562
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_k",
+     "ref": "k",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 616,
+     "xheight_y": 606,
+     "cap_y": 596,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 580,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 616
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 580,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 616
+       }
+      },
+      {
+       "i": 2,
+       "x": 194,
+       "y": 580,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 202,
+        "right": 210.0,
+        "size": 16,
+        "baseline": 616
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_a",
+     "ref": "a",
+     "name": "exponent",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 616,
+     "xheight_y": 606,
+     "cap_y": 596,
+     "cells": [
+      {
+       "i": 0,
+       "x": 298,
+       "y": 580,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 616
+       }
+      },
+      {
+       "i": 1,
+       "x": 358,
+       "y": 580,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 366,
+        "right": 374.0,
+        "size": 16,
+        "baseline": 616
+       }
+      },
+      {
+       "i": 2,
+       "x": 418,
+       "y": 580,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 426,
+        "right": 434.0,
+        "size": 16,
+        "baseline": 616
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_minus",
+     "ref": "-",
+     "name": "exp. minus",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 670,
+     "xheight_y": 660,
+     "cap_y": 650,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 634,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 670
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 634,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 670
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_plus",
+     "ref": "+",
+     "name": "exp. plus",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 670,
+     "xheight_y": 660,
+     "cap_y": 650,
+     "cells": [
+      {
+       "i": 0,
+       "x": 238,
+       "y": 634,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 246,
+        "right": 254.0,
+        "size": 16,
+        "baseline": 670
+       }
+      },
+      {
+       "i": 1,
+       "x": 298,
+       "y": 634,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 670
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_lparen",
+     "ref": "(",
+     "name": "exp. open",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 670,
+     "xheight_y": 660,
+     "cap_y": 650,
+     "cells": [
+      {
+       "i": 0,
+       "x": 402,
+       "y": 634,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 410,
+        "right": 418.0,
+        "size": 16,
+        "baseline": 670
+       }
+      },
+      {
+       "i": 1,
+       "x": 462,
+       "y": 634,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 470,
+        "right": 478.0,
+        "size": 16,
+        "baseline": 670
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_rparen",
+     "ref": ")",
+     "name": "exp. close",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 724,
+     "xheight_y": 714,
+     "cap_y": 704,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 688,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 724
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 688,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 724
+       }
+      }
+     ]
+    },
+    {
+     "key": "sup_slash",
+     "ref": "/",
+     "name": "exp. slash",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 724,
+     "xheight_y": 714,
+     "cap_y": 704,
+     "cells": [
+      {
+       "i": 0,
+       "x": 238,
+       "y": 688,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 246,
+        "right": 254.0,
+        "size": 16,
+        "baseline": 724
+       }
+      },
+      {
+       "i": 1,
+       "x": 298,
+       "y": 688,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 724
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "rows": [
+    {
+     "key": "sub_0",
+     "ref": "0",
+     "name": "subscript",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 146,
+     "xheight_y": 136,
+     "cap_y": 126,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 110,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 146
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 110,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 146
+       }
+      }
+     ]
+    },
+    {
+     "key": "sub_1",
+     "ref": "1",
+     "name": "subscript",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 146,
+     "xheight_y": 136,
+     "cap_y": 126,
+     "cells": [
+      {
+       "i": 0,
+       "x": 238,
+       "y": 110,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 246,
+        "right": 254.0,
+        "size": 16,
+        "baseline": 146
+       }
+      },
+      {
+       "i": 1,
+       "x": 298,
+       "y": 110,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 146
+       }
+      }
+     ]
+    },
+    {
+     "key": "sub_2",
+     "ref": "2",
+     "name": "subscript",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 146,
+     "xheight_y": 136,
+     "cap_y": 126,
+     "cells": [
+      {
+       "i": 0,
+       "x": 402,
+       "y": 110,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 410,
+        "right": 418.0,
+        "size": 16,
+        "baseline": 146
+       }
+      },
+      {
+       "i": 1,
+       "x": 462,
+       "y": 110,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 470,
+        "right": 478.0,
+        "size": 16,
+        "baseline": 146
+       }
+      }
+     ]
+    },
+    {
+     "key": "sub_3",
+     "ref": "3",
+     "name": "subscript",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 200,
+     "xheight_y": 190,
+     "cap_y": 180,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 200
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 200
+       }
+      }
+     ]
+    },
+    {
+     "key": "sub_n",
+     "ref": "n",
+     "name": "subscript",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 200,
+     "xheight_y": 190,
+     "cap_y": 180,
+     "cells": [
+      {
+       "i": 0,
+       "x": 238,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 246,
+        "right": 254.0,
+        "size": 16,
+        "baseline": 200
+       }
+      },
+      {
+       "i": 1,
+       "x": 298,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 306,
+        "right": 314.0,
+        "size": 16,
+        "baseline": 200
+       }
+      }
+     ]
+    },
+    {
+     "key": "sub_i",
+     "ref": "i",
+     "name": "subscript",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 200,
+     "xheight_y": 190,
+     "cap_y": 180,
+     "cells": [
+      {
+       "i": 0,
+       "x": 402,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 410,
+        "right": 418.0,
+        "size": 16,
+        "baseline": 200
+       }
+      },
+      {
+       "i": 1,
+       "x": 462,
+       "y": 164,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 470,
+        "right": 478.0,
+        "size": 16,
+        "baseline": 200
+       }
+      }
+     ]
+    },
+    {
+     "key": "sub_k",
+     "ref": "k",
+     "name": "subscript",
+     "kind": "normal",
+     "optional": false,
+     "stub_mode": "beside",
+     "stub_text": "x",
+     "baseline_y": 254,
+     "xheight_y": 244,
+     "cap_y": 234,
+     "cells": [
+      {
+       "i": 0,
+       "x": 74,
+       "y": 218,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 82,
+        "right": 90.0,
+        "size": 16,
+        "baseline": 254
+       }
+      },
+      {
+       "i": 1,
+       "x": 134,
+       "y": 218,
+       "w": 60,
+       "h": 54,
+       "stub": {
+        "text": "x",
+        "x": 142,
+        "right": 150.0,
+        "size": 16,
+        "baseline": 254
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
