@@ -60,6 +60,10 @@ def pack_rows(section):
     return rows
 
 
+def line_height(part, ln):
+    return part.tall_line_h if ln.tall else part.line_h
+
+
 def paginate(part):
     """Assign each row to a page and y position. Returns a list of pages of placed items."""
     pages = [[]]
@@ -67,7 +71,7 @@ def paginate(part):
     for sec in part.sections:
         rows = pack_rows(sec)
         first_h = geom(rows[0][0].tall)["h"] if not isinstance(rows[0][0], Line) else \
-            (100 if rows[0][0].tall else 66)
+            line_height(part, rows[0][0])
         need = HEADING_H + (24 if sec.note else 0) + first_h
         if y + need > PAGE_H - BOTTOM:
             pages.append([])
@@ -76,7 +80,7 @@ def paginate(part):
         y += HEADING_H + (24 if sec.note else 0)
         for row in rows:
             if isinstance(row[0], Line):
-                h = 100 if row[0].tall else 66
+                h = line_height(part, row[0])
             else:
                 h = geom(row[0].tall)["h"]
             if y + h > PAGE_H - BOTTOM:
@@ -106,7 +110,8 @@ class Sheet:
         pdfmetrics.registerFont(TTFont("HW-Sans", font_path))
         self.font = "HW-Sans"
         self.manifest = {"part": part.slug, "title": part.title, "page_size_pt": [PAGE_W, PAGE_H],
-                         "geometry": {"normal": NORMAL, "tall": TALL}, "pages": []}
+                         "geometry": {"normal": dict(NORMAL, xh=part.xh, cap=part.cap),
+                                      "tall": dict(TALL, xh=part.xh, cap=part.cap)}, "pages": []}
 
     # --- drawing helpers (y is measured from the top of the page) ---
     def _line(self, c, x1, y1, x2, y2, color, width=0.5, dash=None):
@@ -160,7 +165,7 @@ class Sheet:
         c.rect(MX, PAGE_H - top - h, CONTENT_W, h, stroke=1, fill=0)
         self._text(c, MX + 10, top + 18, "How to fill this in", 12, TEXT)
         steps = [
-            "1.  Open this PDF in your grading app. Pick the same red pen and thickness you grade with.",
+            "1.  Open this PDF in your grading app. Pick your grading pen thickness. Any color works.",
             "2.  In every box, write the character shown at the left of the row. One sample per box.",
             "3.  Write quickly, like you do on an exam. Do not copy the box before it. Boxes should differ.",
             "4.  Letters may cross the gray lines. Stay inside the box. Gray text in a box is a guide only.",
@@ -184,7 +189,7 @@ class Sheet:
             self._line_row(c, row[0], y, mpage)
             return
         x = MX
-        g0 = geom(row[0].tall)
+        g0 = dict(geom(row[0].tall), xh=self.part.xh, cap=self.part.cap)
         for g in row:
             lw = g.label_w or sec.label_w
             self._group(c, g, x, y, lw, g0, mpage)
@@ -221,7 +226,7 @@ class Sheet:
             "cells": cells})
 
     def _stub(self, c, g, cx, base):
-        size = 16
+        size = self.part.stub_size if self.part.slug != "part1-letters-and-numbers" else 16
         w = pdfmetrics.stringWidth(g.stub, self.font, size)
         if g.stub_mode == "beside":
             x = cx + 8
@@ -232,11 +237,11 @@ class Sheet:
         return {"text": g.stub, "x": x, "right": x + w, "size": size, "baseline": base}
 
     def _line_row(self, c, ln, y, mpage):
-        h = 100 if ln.tall else 66
+        h = line_height(self.part, ln)
         self._text(c, MX, y + 12, ln.text, 10.5, STUB)
         base = y + h - (46 if ln.tall else 22)  # stacked fractions need room below the bar
         self._line(c, MX, base, MX + CONTENT_W, base, GUIDE, 0.6)
-        self._line(c, MX, base - 10, MX + CONTENT_W, base - 10, GUIDE_SOFT, 0.5, ([2, 2], 0))
+        self._line(c, MX, base - self.part.xh, MX + CONTENT_W, base - self.part.xh, GUIDE_SOFT, 0.5, ([2, 2], 0))
         self._line(c, MX, y + h, MX + CONTENT_W, y + h, GRID, 0.4)
         mpage["rows"].append({"key": ln.key, "kind": "line", "text": ln.text, "tall": ln.tall,
                               "rect": {"x": MX, "y": y + 16, "w": CONTENT_W, "h": h - 16},

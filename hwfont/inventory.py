@@ -44,6 +44,12 @@ class Part:
     slug: str
     title: str
     sections: list = field(default_factory=list)
+    # guide heights and gray-text size in points; match these to how large the writer writes
+    xh: float = 15
+    cap: float = 29
+    stub_size: float = 29
+    line_h: float = 78
+    tall_line_h: float = 112
 
 
 # lowercase sample counts by how often the letter appears in English
@@ -184,7 +190,7 @@ def parts():
                 label_w=62, pack=False),
         Section("Punctuation and basic symbols", "Brackets and parentheses are normal text size here.",
                 _punct(), label_w=36),
-    ])
+    ], xh=10, cap=20)  # Part 1 sets no size: whatever you write here is measured and used
     p2 = Part("part2-math", "Part 2: Math", [
         Section("Math letters",
                 "The x row is required: write x the way you write the variable in math. Rows marked optional: "
