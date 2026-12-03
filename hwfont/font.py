@@ -1,6 +1,6 @@
 """Compile the glyph library into a TrueType font whose letters rotate through their samples.
 
-    python3 -m hwfont.font build/library.json build/MyHand.ttf [--name "My Hand"] [--weight 1.5]
+    python3 -m hwfont.font build/library.json build/MyHand.ttf [--name "My Hand"] [--weight 1.75]
 
 Each character gets STATES copies, one per position in a repeating cycle. A `calt` rule moves each
 glyph to the state after the one before it, so neighboring repeats of a letter use different samples.
@@ -19,7 +19,7 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 UPM = 1000
-CAP_UNITS = 700
+XH_UNITS = 330        # height of small letters in font units
 STATES = 8
 PUA = 0xE000
 
@@ -95,12 +95,12 @@ def state_variant(key, state, n):
     return (seed + state * step) % n
 
 
-def build(library, out, name="My Hand", weight=1.5):
+def build(library, out, name="My Hand", weight=1.75):
     lib = json.loads(Path(library).read_text())
-    units = CAP_UNITS / lib["cap_height"]
-    gap = 0.21 * lib["x_height"]
+    units = XH_UNITS / lib["x_height"]
+    gap = 0.19 * lib["x_height"]
     shift = (gap + weight) / 2
-    space = 0.74 * lib["x_height"]
+    space = lib.get("space", 0.9) * lib["x_height"]
 
     order, glyphs, metrics, cmap = [".notdef"], {}, {".notdef": (500, 0)}, {}
     glyphs[".notdef"] = TTGlyphPen(None).glyph()
@@ -110,12 +110,17 @@ def build(library, out, name="My Hand", weight=1.5):
         for i, v in enumerate(lib["glyphs"][key]["variants"]):
             g = f"{key}.v{i}"
             order.append(g)
-            glyphs[g] = outline(v, units, shift, weight)
-            metrics[g] = (round((v["width"] + 2 * shift) * units), 0)
+            lead = max(v.get("lead", 0), 0) if key.startswith(("sup_", "sub_")) else 0
+            glyphs[g] = outline(v, units, shift + lead, weight)
+            # a typed root sign lets the next character sit under its bar
+            under_bar = key == "root_s" and v.get("stub") and v["stub"][0] > 0
+            advance = v["stub"][0] if under_bar else v["width"] + lead + 2 * shift
+            metrics[g] = (round(advance * units), 0)
             cmap[pua] = g
             pua += 1
     states = [[] for _ in range(STATES)]
-    for key in keys + ["space"]:
+    typed = [k for k in keys if lib["glyphs"][k]["chars"]]
+    for key in typed + ["space"]:
         for s in range(STATES):
             g = f"{key}.s{s}"
             order.append(g)
@@ -137,7 +142,9 @@ def build(library, out, name="My Hand", weight=1.5):
 
     tops = [v["top"] for g in lib["glyphs"].values() for v in g["variants"]]
     bottoms = [v["bottom"] for g in lib["glyphs"].values() for v in g["variants"]]
-    ascent, descent = round((max(tops) + weight) * units), round((min(bottoms) - weight) * units)
+    # line spacing follows ordinary letters; tall signs such as the integral may reach past it
+    ascent = min(round((max(tops) + weight) * units), 1000)
+    descent = max(round((min(bottoms) - weight) * units), -450)
 
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(order)
@@ -154,7 +161,7 @@ def build(library, out, name="My Hand", weight=1.5):
                        "version": "Version 0.1"})
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-300, sTypoLineGap=100,
                 usWinAscent=ascent, usWinDescent=-descent,
-                sxHeight=round(lib["x_height"] * units), sCapHeight=CAP_UNITS)
+                sxHeight=XH_UNITS, sCapHeight=round(lib["cap_height"] * units))
     fb.setupPost()
 
     fea = [f"@S{s} = [{' '.join(states[s])}];" for s in range(STATES)]
@@ -172,7 +179,7 @@ def main():
     ap.add_argument("library")
     ap.add_argument("out")
     ap.add_argument("--name", default="My Hand")
-    ap.add_argument("--weight", type=float, default=1.5)
+    ap.add_argument("--weight", type=float, default=1.75)
     a = ap.parse_args()
     print(build(a.library, a.out, a.name, a.weight))
 

@@ -90,6 +90,31 @@ def read_strokes(pdf):
     return pages
 
 
+def collect_lines(filled_pdf, manifest_path):
+    """The whole handwritten lines: [{key, text, tall, strokes, centers}], baseline at y = 0, y up."""
+    man = json.loads(Path(manifest_path).read_text())
+    pages = read_strokes(filled_pdf)
+    out = []
+    for page in man["pages"]:
+        for row in page["rows"]:
+            if row["kind"] != "line":
+                continue
+            r, base = row["rect"], row["baseline_y"]
+            got = []
+            for path, lines in pages[page["index"]]:
+                x0, y0, x1, y1 = bounds(path)
+                if r["y"] <= (y0 + y1) / 2 < r["y"] + r["h"]:
+                    got.append((path, lines))
+
+            def local(p, x=r["x"], base=base):
+                return (round(p[0] - x, 3), round(base - p[1], 3))
+            out.append({
+                "key": row["key"], "text": row["text"], "tall": row["tall"],
+                "strokes": [[(c[0], *map(local, c[1:])) for c in path] for path, _ in got],
+                "centers": [[local(p) for p in ln] for _, lines in got for ln in lines]})
+    return out
+
+
 def collect(filled_pdf, manifest_path):
     """Group strokes by box. Returns (samples, stray_count, empty_required_boxes)."""
     man = json.loads(Path(manifest_path).read_text())
@@ -122,7 +147,10 @@ def collect(filled_pdf, manifest_path):
             paths = [[(cmd[0], *map(local, cmd[1:])) for cmd in path] for path, _ in got[n]]
             centers = [[local(p) for p in line] for _, lines in got[n] for line in lines]
             allb = [bounds(s) for s in paths]
+            stub = c.get("stub")
             samples.append({
+                "stub": None if not stub else [round(stub["x"] - c["x"], 3), round(stub["right"] - c["x"], 3),
+                                               stub["size"]],
                 "key": row["key"], "ref": row["ref"], "i": c["i"], "strokes": paths, "centers": centers,
                 "bbox": [min(b[0] for b in allb), min(b[1] for b in allb),
                          max(b[2] for b in allb), max(b[3] for b in allb)]})

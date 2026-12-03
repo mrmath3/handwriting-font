@@ -6,4 +6,5 @@ See README.md for status and procedure.
 - Manifest coordinates are PDF points from the top-left. Never hand-edit manifests; regenerate.
 - Do not commit handwriting data (`filled/`, `build/`, `fonts/`) unless the owner says to.
 - Student-facing output: no multiplication sign, no em dash.
+- Writer: `hwfont/write.py` + `hwfont/mathlayout.py`; per-writer size fixes live in git-ignored `filled/tuning.json`.
 - Verify changes with `python3 -m unittest discover -s tests` and by rendering pages to PNG.

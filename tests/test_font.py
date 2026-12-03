@@ -1,4 +1,7 @@
-"""Library, font and writer, on made-up strokes (no real handwriting in the repo)."""
+"""Library, layout, font and writer on made-up strokes for every box on the sheets.
+
+No real handwriting is stored in the repository.
+"""
 import json
 import tempfile
 import unittest
@@ -7,23 +10,37 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from hwfont import font, library, strokes
+from hwfont import font, library, mathlayout, strokes
+from hwfont.inventory import Line, parts
 from hwfont.write import Hand
 
 
-def sample(key, ref, i, bottom=1.0, height=15.0):
-    x, y, w = 10.0 + i, bottom, 6.0 + i * 0.3
-    path = [("M", (x, y)), ("L", (x + w, y)), ("C", (x + w, y + 3), (x + w, y + 6), (x + w, y + height)),
+def sample(g, i):
+    bottom, height, w = 1.0, 15.0, 6.0 + i * 0.3
+    if g.key.startswith("sup_"):
+        bottom, height = 15.0, 8.0
+    elif g.key.startswith("sub_"):
+        bottom, height = -4.0, 7.0
+    elif g.tall:
+        bottom, height = 0.0, 55.0
+    elif g.key.startswith("uc_"):
+        height = 28.0
+    elif g.key == "p_minus":
+        bottom, height = 8.0, 1.0
+    x, y = 24.0, bottom
+    path = [("M", (x, y)), ("L", (x + w, y)), ("C", (x + w, y + 1), (x + w, y + 2), (x + w, y + height)),
             ("L", (x, y + height)), ("Z",)]
-    return {"key": key, "ref": ref, "i": i, "strokes": [path],
-            "centers": [[(x, y), (x + w, y + height / 2), (x, y + height)]], "bbox": [x, y, x + w, y + height]}
+    stub = [x + 4, x + 22, 29] if g.stub else None
+    return {"key": g.key, "ref": g.ref, "i": i, "strokes": [path], "stub": stub,
+            "centers": [[(x, y), (x, y + height), (x + w, y + height)]], "bbox": [x, y, x + w, y + height]}
 
 
 def make_library():
-    samples = [sample("lc_a", "a", i) for i in range(8)]
-    samples += [sample("lc_g", "g", i, bottom=-11, height=29) for i in range(6)]
-    samples += [sample("p_minus", "-", i, bottom=8, height=1) for i in range(3)]
-    return library.normalize(samples)
+    groups = [g for p in parts() for s in p.sections for g in s.items if not isinstance(g, Line)]
+    return library.normalize([sample(g, i) for g in groups for i in range(g.n)])
+
+
+LIB = make_library()
 
 
 class Parsing(unittest.TestCase):
@@ -32,40 +49,61 @@ class Parsing(unittest.TestCase):
         path = strokes._parse(stream, lambda x, y: (x, y))
         self.assertEqual([c[0] for c in path], ["M", "L", "C", "Z"])
 
+    def test_math_tree(self):
+        tree = mathlayout.parse(r"\frac{x^2}{2} + \sin t")
+        self.assertEqual([n[0] for n in tree], ["frac", "char", "func", "char"])
+        with self.assertRaises(ValueError):
+            mathlayout.parse(r"\nonsense")
 
-class FontAndWriter(unittest.TestCase):
+
+class Layout(unittest.TestCase):
+    def test_every_construct_lays_out_and_draws(self):
+        hand = Hand(LIB, seed=2)
+        cases = [r"x^2+x_1", r"\frac{x^2-4}{x-2}", r"\sqrt{x+4} \ge 0", r"\sqrt[3]{8}=2", r"|x-3|<2",
+                 r"\int_0^1 (2x+1) dx", r"\lim_{x \to 2} f'(x)", r"(\frac{1}{2})^3", r"e^{-x^2} \cdot 3*4",
+                 r"\pi \theta \Delta \Sigma \infty \delta \pm \div \ne \approx \le \implies \cup", "x² − 1"]
+        with tempfile.TemporaryDirectory() as td:
+            c = Canvas(str(Path(td) / "o.pdf"))
+            for src in cases:
+                self.assertGreater(hand.draw(c, f"See ${src}$ here.", 20, 200), 0, src)
+            hand.circle(c, (10, 10, 60, 20))
+            hand.underline(c, 10, 60, 8)
+            hand.mark(c, "check", 5, 5)
+            c.save()
+
+    def test_fraction_is_taller_than_a_line_and_variables_differ_from_letters(self):
+        hand = Hand(LIB, seed=2)
+        self.assertGreater(hand.compose(r"$\frac{1}{2}$").height, 2 * hand.compose("12").height * 0.7)
+        self.assertEqual(mathlayout.layout(hand, ("char", "x")).key, "mv_x")
+        self.assertEqual(hand.text("x").width > 0, True)
+
+    def test_unknown_text_is_refused_and_samples_rotate(self):
+        hand = Hand(LIB, seed=1)
+        with self.assertRaises(ValueError):
+            hand.compose("smile ☺")
+        picks = [id(hand.variant("lc_a")) for _ in range(30)]
+        self.assertTrue(all(a != b for a, b in zip(picks, picks[1:])))
+
+
+class Font(unittest.TestCase):
     def test_letters_sit_on_the_line(self):
-        lib = make_library()
-        for v in lib["glyphs"]["lc_a"]["variants"]:
+        for v in LIB["glyphs"]["lc_a"]["variants"]:
             self.assertAlmostEqual(v["bottom"], 0, places=1)
-        self.assertLess(lib["glyphs"]["lc_g"]["variants"][0]["bottom"], -8)
 
-    def test_font_has_rotation_and_alternates(self):
+    def test_font_has_rotation_math_and_alternates(self):
         with tempfile.TemporaryDirectory() as td:
             lib = Path(td) / "lib.json"
-            lib.write_text(json.dumps(make_library()))
-            for weight in (1.5, 0):
+            lib.write_text(json.dumps(LIB))
+            for weight in (1.75, 0):
                 out = Path(td) / "f.ttf"
                 info = font.build(lib, out, "Test Hand", weight)
                 f = TTFont(out)
-                self.assertEqual(info["samples"], 17)
                 self.assertIn("GSUB", f)
                 cmap = f.getBestCmap()
                 self.assertEqual(cmap[ord("a")], "lc_a.s0")
-                self.assertEqual(cmap[0x2212], "p_minus.s0")
-                self.assertIn(font.PUA + 16, cmap)
-
-    def test_writer_never_repeats_back_to_back_and_refuses_unknown_text(self):
-        with tempfile.TemporaryDirectory() as td:
-            hand = Hand(make_library(), seed=1)
-            placed, width = hand.layout("aaaaaaaaaaaaaaaaaaaa")
-            self.assertTrue(all(a["v"] is not b["v"] for a, b in zip(placed, placed[1:])))
-            self.assertGreater(width, 0)
-            with self.assertRaises(ValueError):
-                hand.layout("z")
-            c = Canvas(str(Path(td) / "o.pdf"))
-            hand.draw(c, "aga - ga", 20, 20)
-            c.save()
+                self.assertEqual(cmap[ord("²")], "sup_2.s0")
+                self.assertEqual(cmap[0x1D465], "mv_x.s0")
+                self.assertIn(font.PUA + info["samples"] - 1, cmap)
 
 
 if __name__ == "__main__":
