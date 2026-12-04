@@ -26,6 +26,8 @@ SIZE = 7.0          # default height of small letters, PDF points
 WEIGHT = 0.8        # default pen width, PDF points
 NATIVE_PEN = 0.75   # width of the captured ink, in capture points
 OPERATORS = {"p_plus", "p_minus", "p_equals"}
+# keyboards type look-alikes of captured symbols: Option+J on a Mac gives U+2206, not the Greek capital delta
+ALIASES = {"\u2206": "\u0394", "\u25b3": "\u0394", "\u2219": "\u22c5", "\u2022": "\u22c5", "\u2211": "\u03a3", "\u00b5": "\u03bc"}
 
 
 class Hand:
@@ -37,6 +39,9 @@ class Hand:
         self.gap = 0.19 * self.xh
         self.space = library.get("space", 0.9) * self.xh
         self.table = {ch: key for key, g in library["glyphs"].items() for ch in g["chars"]}
+        for typed, captured in ALIASES.items():
+            if captured in self.table:
+                self.table.setdefault(typed, self.table[captured])
         self.recent = {}
 
     @classmethod
