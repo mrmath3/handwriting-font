@@ -31,7 +31,8 @@ def sample(g, i):
     path = [("M", (x, y)), ("L", (x + w, y)), ("C", (x + w, y + 1), (x + w, y + 2), (x + w, y + height)),
             ("L", (x, y + height)), ("Z",)]
     stub = [x + 4, x + 22, 29] if g.stub else None
-    return {"key": g.key, "ref": g.ref, "i": i, "strokes": [path], "stub": stub,
+    fit = {"low": g.band[0], "high": g.band[1], "width": g.fit_w} if g.band else None
+    return {"fit": fit, "key": g.key, "ref": g.ref, "i": i, "strokes": [path], "stub": stub,
             "centers": [[(x, y), (x, y + height), (x + w, y + height)]], "bbox": [x, y, x + w, y + height]}
 
 
@@ -54,6 +55,29 @@ class Parsing(unittest.TestCase):
         self.assertEqual([n[0] for n in tree], ["frac", "char", "func", "char"])
         with self.assertRaises(ValueError):
             mathlayout.parse(r"\nonsense")
+
+
+class Fit(unittest.TestCase):
+    def test_symbols_come_out_at_the_size_their_sheet_declares(self):
+        def group(low, high, width=0, bottom=7.0, height=16.0, w=20.0):
+            return [{"key": "o_new", "ref": "∩", "i": i, "strokes": [], "centers": [], "stub": None,
+                     "fit": {"low": low, "high": high, "width": width},
+                     "bbox": [10, bottom + i, 10 + w, bottom + i + height]} for i in range(3)]
+        sits = library.normalize(group(0, 22))["glyphs"]["o_new"]
+        self.assertEqual(sits["chars"], ["∩"])
+        mid = sits["variants"][1]
+        self.assertAlmostEqual(mid["bottom"], 0, places=2)
+        self.assertAlmostEqual(mid["top"], 22, places=2)
+        centered = library.normalize(group(-11, 15, bottom=2.0, height=20.0))["glyphs"]["o_new"]["variants"][1]
+        self.assertAlmostEqual((centered["bottom"] + centered["top"]) / 2, 2, places=2)
+        flat = library.normalize(group(6, 18, width=25, height=8.0))["glyphs"]["o_new"]["variants"][1]
+        self.assertAlmostEqual(flat["width"], 25, places=2)
+        tuned = library.normalize(group(0, 22), tuning={"scale": {"o_new": 1.0}})["glyphs"]["o_new"]["variants"][1]
+        self.assertAlmostEqual(tuned["top"] - tuned["bottom"], 16, places=2)
+
+    def test_every_new_symbol_can_be_typed(self):
+        hand = Hand(LIB, seed=3)
+        self.assertEqual(hand.missing("∠≅⊥∥∘∩∈∉⊂⊆∅ℝℤℚℕ∀∃¬∧∨∵≡∝←↔⇔↦↗↘↖↙αβγελμρστφω$ℓ″^…☆☺⌊⌋⌈⌉⟨⟩₋₊ₓᵇᵐʳᵘ∼⟹‖µ"), [])
 
 
 class Layout(unittest.TestCase):
@@ -80,7 +104,7 @@ class Layout(unittest.TestCase):
     def test_unknown_text_is_refused_and_samples_rotate(self):
         hand = Hand(LIB, seed=1)
         with self.assertRaises(ValueError):
-            hand.compose("smile ☺")
+            hand.compose("umbrella ☂")
         picks = [id(hand.variant("lc_a")) for _ in range(30)]
         self.assertTrue(all(a != b for a, b in zip(picks, picks[1:])))
 

@@ -18,18 +18,25 @@ BASELINE_KEEP = 0.35      # how much of each sample's own wobble above/below the
 SUP_SCALE, SUP_BOTTOM = 1.3, 1.12     # exponents: size against the box, height in x-heights
 SUB_SCALE, SUB_TOP = 1.25, 0.3
 COMMA_TOP = 0.2           # a comma's head rests on the line, in x-heights above it
+FIT_LIMITS = (0.75, 1.6)  # how far a symbol may be resized to its sheet's intended size
 
 SITS = {f"mv_{c}" for c in "xzteka"} | {"mv_n", "g_pi", "g_theta", "g_delta_u", "g_sigma_u",
                                          "p_period", "p_exclaim", "p_question", "mk_check", "mk_cross"}
 DESCENDERS = {"lc_g", "lc_p", "lc_q", "lc_y", "mv_y"}
 
 _ALIASES = {"p_apostrophe": ["’", "‘"], "p_dquote": ["“", "”"],
-            "p_minus": ["−", "–"], "o_cdot": ["⋅"]}
+            "p_minus": ["−", "–"], "o_cdot": ["⋅"], "p_tilde": ["∼"], "p_slash": ["∕"],
+            "p_colon": ["∶"], "o_leq": ["≦"], "o_geq": ["≧"], "o_arrow": ["⟶"], "o_implies": ["⟹"],
+            "o_larrow": ["⟵"], "o_lrarrow": ["⟷"], "o_iff": ["⟺"], "o_perp": ["⟂"],
+            "o_parallel": ["‖"], "o_compose": ["◦"], "o_emptyset": ["⌀"], "o_ellipsis": ["⋯"],
+            "o_langle": ["〈", "\u2329"], "o_rangle": ["〉", "\u232a"],
+            "g_eps": ["ϵ"], "g_phi": ["ϕ"], "mk_star": ["★"]}
 _MATH_ITALIC = {"mv_x": "\U0001d465", "mv_y": "\U0001d466", "mv_z": "\U0001d467", "mv_t": "\U0001d461"}
-_SUP = dict(zip([*"0123456789nxytka", "minus", "plus", "lparen", "rparen"],
-                "⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣʸᵗᵏᵃ⁻⁺⁽⁾"))
-_SUB = dict(zip("0123nik", "₀₁₂₃ₙᵢₖ"))
-_SINGLE = {"big_integral": "∫", "root_s": "√", "cuberoot_m": "∛", "mk_check": "✓", "mk_cross": "✗"}
+_SUP = dict(zip([*"0123456789nxytkabmru", "minus", "plus", "lparen", "rparen"],
+                "⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣʸᵗᵏᵃᵇᵐʳᵘ⁻⁺⁽⁾"))
+_SUB = dict(zip([*"0123456789nikax", "minus", "plus"], "₀₁₂₃₄₅₆₇₈₉ₙᵢₖₐₓ₋₊"))  # Unicode has no subscript b
+_SINGLE = {"big_integral": "∫", "root_s": "√", "cuberoot_m": "∛", "mk_check": "✓", "mk_cross": "✗",
+           "mk_star": "☆", "mk_smile": "☺"}
 
 
 def chars_for(key, ref):
@@ -43,7 +50,7 @@ def chars_for(key, ref):
         return [_SUP[tail]] if tail in _SUP else []
     if prefix == "sub":
         return [_SUB[tail]] if tail in _SUB else []
-    return [_SINGLE[key]] if key in _SINGLE else []
+    return [_SINGLE[key]] + _ALIASES.get(key, []) if key in _SINGLE else []
 
 
 def _transform(sample, sx, sy, dy):
@@ -62,6 +69,29 @@ def _transform(sample, sx, sy, dy):
         out["stub"] = [round((left - x0) * sx, 3), round((right - x0) * sx, 3), size]
         out["lead"] = round((x0 - right) * sx, 3)   # distance from the base letter to this ink
     return out
+
+
+def _fitted(group, scale=None):
+    """Size and place samples to the intended span their sheet declares (sample["fit"]).
+
+    The group's median height (or width, for flat shapes) becomes the intended one. A span
+    starting on the line sits the samples there; any other span centers them in it. Placement
+    ignores how the writer hovered, and each sample keeps a little of its own wobble.
+    """
+    fit = group[0]["fit"]
+    low, high = fit["low"], fit["high"]
+    axis = 0 if fit["width"] else 1
+    size = statistics.median(s["bbox"][axis + 2] - s["bbox"][axis] for s in group)
+    if scale is None:
+        wanted = fit["width"] or high - low
+        scale = min(max(wanted / max(size, 0.1), FIT_LIMITS[0]), FIT_LIMITS[1])
+
+    def anchor(s):
+        return s["bbox"][1] if low == 0 else (s["bbox"][1] + s["bbox"][3]) / 2
+    middle = statistics.median(map(anchor, group))
+    target = 0 if low == 0 else (low + high) / 2
+    return [_transform(s, scale, scale, target + (BASELINE_KEEP * (anchor(s) - middle) - anchor(s)) * scale)
+            for s in group]
 
 
 def normalize(samples, lines=(), tuning=None):
@@ -93,6 +123,10 @@ def normalize(samples, lines=(), tuning=None):
         group = sorted(group, key=lambda s: s["i"])
         bottom, top = med([key], 1), med([key], 3)
         scale = fixed.get(key, cal["factors"].get(key, operator if prefix == "o" else 1.0))
+        if group[0].get("fit"):
+            # a tuning.json scale replaces the automatic fit
+            glyphs[key] = {"chars": chars_for(key, group[0]["ref"]), "variants": _fitted(group, fixed.get(key))}
+            continue
         variants = []
         for s in group:
             b = s["bbox"]

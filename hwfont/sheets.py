@@ -6,6 +6,8 @@ the same orientation as a rendered image, so extraction needs no flipping.
 import json
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.ttLib import TTFont as FontFile
 from reportlab.lib.colors import Color
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -30,6 +32,7 @@ GUIDE_SOFT = Color(0.80, 0.85, 0.90)
 LABEL = Color(0.50, 0.54, 0.58)
 STUB = Color(0.66, 0.68, 0.70)
 TEXT = Color(0.15, 0.17, 0.20)
+BAND = Color(0.915, 0.94, 0.975)
 
 
 def geom(tall):
@@ -109,6 +112,7 @@ class Sheet:
         self.font_path = font_path
         pdfmetrics.registerFont(TTFont("HW-Sans", font_path))
         self.font = "HW-Sans"
+        self.outlines = FontFile(font_path)
         self.manifest = {"part": part.slug, "title": part.title, "page_size_pt": [PAGE_W, PAGE_H],
                          "geometry": {"normal": dict(NORMAL, xh=part.xh, cap=part.cap),
                                       "tall": dict(TALL, xh=part.xh, cap=part.cap)}, "pages": []}
@@ -173,7 +177,7 @@ class Sheet:
             "6.  When done, export as PDF (not as an image) and save it next to this file.",
         ]
         y = top + 36
-        for s in steps:
+        for s in self.part.steps or steps:
             self._text(c, MX + 10, y, s, 9.5, TEXT)
             y += 14.5
 
@@ -200,17 +204,24 @@ class Sheet:
     def _group(self, c, g, x0, y0, lw, gm, mpage):
         base = y0 + gm["baseline"]
         # label: reference glyph and caption
-        if g.ref:
+        if g.band:
+            self._example(c, g, x0, base, lw, gm)
+        elif g.ref:
             self._text(c, x0 + lw / 2, base, g.ref, 20, LABEL, "center")
-        cap_lines = _wrap(g.name, lw - 4, self.font, 6.5) if g.name else []
+        cap_lines = _wrap(g.name, lw - 2, self.font, 6.5) if g.name else []
+        # a sized example with a descender fills the space below the line, so its caption goes above
+        top = base - g.band[1] - 3 if g.band and g.band[0] < -5 else base + 11
         for i, ln in enumerate(cap_lines[:2]):
-            self._text(c, x0 + lw / 2, base + 11 + 7.5 * i, ln, 6.5, LABEL, "center")
+            self._text(c, x0 + lw / 2, top + 7.5 * i, ln, 6.5, LABEL, "center")
         cells = []
         for i in range(g.n):
             cx = x0 + lw + i * g.cell_w
             c.setStrokeColor(GRID)
             c.setLineWidth(0.6)
             c.setDash([], 0)
+            if g.band:
+                c.setFillColor(BAND)
+                c.rect(cx, PAGE_H - (base - g.band[0]), g.cell_w, g.band[1] - g.band[0], stroke=0, fill=1)
             c.rect(cx, PAGE_H - (y0 + gm["h"]), g.cell_w, gm["h"], stroke=1, fill=0)
             self._line(c, cx, base, cx + g.cell_w, base, GUIDE, 0.6)
             self._line(c, cx, base - gm["xh"], cx + g.cell_w, base - gm["xh"], GUIDE_SOFT, 0.5, ([2, 2], 0))
@@ -223,7 +234,27 @@ class Sheet:
             "key": g.key, "ref": g.ref, "name": g.name, "kind": "tall" if g.tall else "normal",
             "optional": g.optional, "stub_mode": g.stub_mode, "stub_text": g.stub,
             "baseline_y": base, "xheight_y": base - gm["xh"], "cap_y": base - gm["cap"],
+            **({"fit": {"low": g.band[0], "high": g.band[1], "width": g.fit_w}} if g.band else {}),
             "cells": cells})
+
+    def _example(self, c, g, x0, base, lw, gm):
+        """The reference glyph in the label column, drawn at the size and height to write it."""
+        lo, hi = g.band
+        ch = g.show or g.ref
+        glyphs = self.outlines.getGlyphSet()
+        pen = BoundsPen(glyphs)
+        glyphs[self.outlines.getBestCmap()[ord(ch)]].draw(pen)
+        left, bottom, right, top = pen.bounds
+        upm = self.outlines["head"].unitsPerEm
+        size = (g.fit_w / (right - left) if g.fit_w else (hi - lo) / (top - bottom)) * upm
+        size = min(size, (lw - 3) / (right - left) * upm)
+        k = size / upm
+        if lo == 0:
+            y = base + bottom * k                                   # ink bottom on the line
+        else:
+            y = base - (lo + hi) / 2 + (bottom + top) / 2 * k       # ink centered in the strip
+        self._line(c, x0 + 2, base, x0 + lw, base, GUIDE_SOFT, 0.5)
+        self._text(c, x0 + lw / 2 - (left + right) / 2 * k, y, ch, size, LABEL)
 
     def _stub(self, c, g, cx, base):
         size = self.part.stub_size if self.part.slug != "part1-letters-and-numbers" else 16
@@ -248,12 +279,15 @@ class Sheet:
                               "baseline_y": base, "cells": []})
 
 
-def build_all(out_dir):
+def build_all(out_dir, only=()):
+    """only: slugs to build. Never rebuild a sheet that has already been filled in."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     font = find_unicode_font()
     results = []
     for part in parts():
+        if only and part.slug not in only:
+            continue
         pdf, n = Sheet(part, font, out_dir).build()
         results.append((pdf, n))
     return results
@@ -262,5 +296,5 @@ def build_all(out_dir):
 if __name__ == "__main__":
     import sys
     dest = sys.argv[1] if len(sys.argv) > 1 else "sheets"
-    for pdf, n in build_all(dest):
+    for pdf, n in build_all(dest, sys.argv[2:]):
         print(pdf, n, "pages")

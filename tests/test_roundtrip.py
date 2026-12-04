@@ -11,7 +11,7 @@ from pathlib import Path
 import fitz
 from fontTools.ttLib import TTFont
 
-from hwfont import extract, sheets
+from hwfont import extract, sheets, strokes
 from hwfont.fonts import find_unicode_font
 
 HAND = "/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf"
@@ -50,7 +50,7 @@ class RoundTrip(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             sheets.build_all(td)
-            for part in ("part1-letters-and-numbers", "part2-math"):
+            for part in ("part1-letters-and-numbers", "part2-math", "part4-more-symbols"):
                 man = json.loads((td / f"{part}.manifest.json").read_text())
                 filled = td / f"{part}-filled.pdf"
                 fill(td / f"{part}.pdf", man, filled, skip_keys=("mv_y",))
@@ -66,6 +66,20 @@ class RoundTrip(unittest.TestCase):
                     if r["ink_px"]:
                         x0, y0, x1, y1 = r["bbox_px"]
                         self.assertGreater(x1 - x0, 3)
+
+    def test_sheet_pages_are_found_inside_a_longer_export(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            sheets.build_all(td)
+            part = "part4-more-symbols"
+            man = json.loads((td / f"{part}.manifest.json").read_text())
+            doc = fitz.open(td / "part3-marks-and-lines.pdf")      # other notebook pages first
+            first = len(doc)
+            doc.insert_pdf(fitz.open(td / f"{part}.pdf"))
+            wanted = [first + p["index"] for p in man["pages"]]
+            self.assertEqual(strokes.sheet_pages(doc, man), wanted)
+            with self.assertRaises(SystemExit):
+                strokes.sheet_pages(fitz.open(td / "part2-math.pdf"), man)
 
     def test_rescaled_export_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:

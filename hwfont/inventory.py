@@ -20,6 +20,11 @@ class Group:
     stub_mode: str = ""  # "beside" (write next to it: exponents) or "around" (draw around it)
     optional: bool = False
     label_w: float = 0  # 0 = let the section decide
+    # intended ink span in points above the baseline: shaded in every box, shown by the gray
+    # example, and the size the import scales the group to
+    band: tuple = ()
+    fit_w: float = 0    # flat shapes (arrows) are sized by this width instead of the band height
+    show: str = ""      # label glyph when the reference font lacks ref
 
 
 @dataclass
@@ -50,6 +55,7 @@ class Part:
     stub_size: float = 29
     line_h: float = 78
     tall_line_h: float = 112
+    steps: tuple = ()   # instruction box text; empty = the standard steps
 
 
 # lowercase sample counts by how often the letter appears in English
@@ -180,6 +186,108 @@ def _lines():
     return out
 
 
+def _sized(prefix, spec):
+    """Groups with an intended size: (key, ref, caption, boxes, low, high[, extra Group fields])."""
+    out = []
+    for key, ref, nm, n, lo, hi, *extra in spec:
+        out.append(Group(f"{prefix}_{key}", ref, nm, n, band=(lo, hi), **(extra[0] if extra else {})))
+    return out
+
+
+def _asked():
+    return _sized("o", [
+        ("angle", "∠", "angle", 4, 0, 21), ("cong", "≅", "congruent", 4, 2, 22),
+        ("perp", "⊥", "perpendic.", 4, 0, 22), ("parallel", "∥", "parallel", 4, 0, 24),
+        ("compose", "∘", "compose", 4, 7, 17), ("cap", "∩", "intersect", 4, 0, 23),
+        ("in", "∈", "element of", 4, 2, 21),
+    ])
+
+
+def _sets():
+    return _sized("o", [
+        ("notin", "∉", "not in", 3, -1, 24), ("subset", "⊂", "subset", 3, 3, 20),
+        ("subseteq", "⊆", "subset/eq", 3, 0, 22), ("emptyset", "∅", "empty set", 4, 0, 24),
+        ("reals", "ℝ", "reals", 4, 0, 29), ("integers", "ℤ", "integers", 3, 0, 29),
+        ("rationals", "ℚ", "rationals", 3, 0, 29), ("naturals", "ℕ", "naturals", 3, 0, 29),
+        ("forall", "∀", "for all", 3, 0, 28), ("exists", "∃", "exists", 3, 0, 28),
+        ("not", "¬", "not", 3, 7, 15, {"fit_w": 15}), ("and", "∧", "and", 3, 2, 21),
+        ("or", "∨", "or", 3, 2, 21), ("because", "∵", "because", 3, 3, 21),
+    ])
+
+
+def _arrows():
+    flat = [("larrow", "←", "left", 4, 6, 18, {"fit_w": 25}), ("lrarrow", "↔", "both ways", 4, 6, 18, {"fit_w": 25}),
+            ("iff", "⇔", "iff", 3, 6, 18, {"fit_w": 28}), ("mapsto", "↦", "maps to", 3, 6, 18, {"fit_w": 25})]
+    return _sized("o", [("equiv", "≡", "identical", 3, 5, 19), ("propto", "∝", "proport.", 3, 6, 18)] + flat + [
+        ("nearrow", "↗", "rising", 4, 2, 21), ("searrow", "↘", "falling", 4, 2, 21),
+        ("nwarrow", "↖", "up left", 3, 2, 21), ("swarrow", "↙", "down left", 3, 2, 21),
+    ])
+
+
+def _more_greek():
+    return _sized("g", [
+        ("alpha", "α", "alpha", 4, 0, 15), ("beta", "β", "beta", 4, -11, 28),
+        ("gamma", "γ", "gamma", 3, -11, 15), ("eps", "ε", "epsilon", 4, 0, 15),
+        ("lambda", "λ", "lambda", 3, 0, 27), ("mu", "μ", "mu", 4, -11, 15),
+        ("rho", "ρ", "rho", 3, -11, 15), ("sigma_l", "σ", "sigma", 4, 0, 15),
+        ("tau", "τ", "tau", 3, 0, 15), ("phi", "φ", "phi", 3, -11, 24),
+        ("omega", "ω", "omega", 3, 0, 15),
+    ])
+
+
+def _extras():
+    return _sized("o", [
+        ("dollar", "$", "dollar", 4, -3, 30), ("ell", "ℓ", "line l", 3, 0, 28),
+        ("dprime", "″", "f''(x)", 5, 19, 28), ("caret", "^", "hat", 4, 21, 29),
+        ("ellipsis", "…", "dot dot dot", 3, 0, 4, {"fit_w": 22}),
+    ]) + _sized("mk", [("star", "☆", "star", 4, 0, 26), ("smile", "☺", "smiley", 4, 0, 26)])
+
+
+def _brackets():
+    return _sized("o", [
+        ("lfloor", "⌊", "floor open", 3, 0, 30), ("rfloor", "⌋", "floor close", 3, 0, 30),
+        ("lceil", "⌈", "ceil open", 3, 0, 30), ("rceil", "⌉", "ceil close", 3, 0, 30),
+        ("langle", "⟨", "vec. open", 3, 0, 30, {"show": "〈"}),
+        ("rangle", "⟩", "vec. close", 3, 0, 30, {"show": "〉"}),
+    ])
+
+
+def _more_large():
+    out = [Group(f"big_{k}", ref, nm, 4, tall=True, band=(-1, 55))
+           for k, ref, nm in [("lbracket", "[", "tall ["), ("rbracket", "]", "tall ]"),
+                              ("lbrace", "{", "piecewise brace")]]
+    return out + [Group("mk_arc", "⌒", "arc over AB", 4, cell_w=120, tall=True, stub="AB", stub_mode="around")]
+
+
+def _more_scripts():
+    sup = [Group(f"sup_{ch}", ch, "exponent", 3, stub="x", stub_mode="beside") for ch in "bmru"]
+    sub_ = [Group(f"sub_{ch}", ch, "subscript", 2, stub="x", stub_mode="beside") for ch in "456789abx"]
+    sub_ += [Group(f"sub_{k}", ch, nm, 2, stub="x", stub_mode="beside")
+             for k, ch, nm in [("minus", "-", "sub. minus"), ("plus", "+", "sub. plus")]]
+    return sup, sub_
+
+
+def _part4():
+    sup, sub_ = _more_scripts()
+    return Part("part4-more-symbols", "Part 4: More symbols", [
+        Section("The ones you asked for", "", _asked(), label_w=36),
+        Section("Sets and logic", "", _sets(), label_w=36),
+        Section("Relations and arrows", "Make arrows about as long as the gray example.", _arrows(), label_w=36),
+        Section("Greek letters", "", _more_greek(), label_w=36),
+        Section("Money, primes, hat, marks", "", _extras(), label_w=36),
+        Section("Floor, ceiling, vector brackets", "", _brackets(), label_w=36),
+        Section("Large symbols", "Draw the arc over the gray AB.", _more_large(), label_w=62),
+        Section("Exponents and subscripts", "Beside the gray x: exponents up high, subscripts down low.",
+                sup + sub_, label_w=44),
+    ], steps=(
+        "1.  Use your grading pen. Any color.",
+        "2.  One symbol per box, written quickly, as on an exam.",
+        "3.  Where a box has a shaded strip, fill that height. The gray example shows size and place.",
+        "4.  Stay inside the box. Gray text in a box is a guide only.",
+        "5.  Export these pages as PDF (not as an image).",
+    ))
+
+
 def parts():
     p1 = Part("part1-letters-and-numbers", "Part 1: Letters, numbers, punctuation", [
         Section("Lowercase letters",
@@ -218,4 +326,4 @@ def parts():
                 "Where it says fraction, write it stacked like you would on an exam.",
                 _lines()),
     ])
-    return [p1, p2, p3]
+    return [p1, p2, p3, _part4()]

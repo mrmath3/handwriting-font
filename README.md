@@ -18,12 +18,14 @@ shape back to back.
 | 4. PDF writer with random variation, math layout, circles and check marks | done |
 | 5. Font file (`.ttf`) with rotating samples | done, not yet tried in Word |
 | 6. Blind test: your lines beside generated ones | done |
+| Part 4: more symbols (geometry, sets, logic, arrows, Greek, scripts) | sheet made, waiting to be filled in |
 | Raster path for apps that flatten exports | ink can be extracted, not yet turned into glyphs |
 
 ## Procedure
 
 1. Install: `pip install -r requirements.txt`
-2. Use the PDFs in `sheets/` (or rebuild them: `python3 -m hwfont.sheets sheets`).
+2. Use the PDFs in `sheets/`. To rebuild one that nobody has filled in yet:
+   `python3 -m hwfont.sheets sheets part4-more-symbols`. A filled export only matches the sheet it was made from.
 3. Open each PDF in the app you grade with, write one sample per box, and export as PDF without adding
    pages. Save the exports in `filled/`.
 4. Build the library:
@@ -31,8 +33,11 @@ shape back to back.
    python3 -m hwfont.library build/library.json \
      filled/part1.pdf:sheets/part1-letters-and-numbers.manifest.json \
      filled/part2.pdf:sheets/part2-math.manifest.json \
-     filled/part3.pdf:sheets/part3-marks-and-lines.manifest.json
+     filled/part3.pdf:sheets/part3-marks-and-lines.manifest.json \
+     filled/part4.pdf:sheets/part4-more-symbols.manifest.json
    ```
+   An export may hold other pages too: each sheet's pages are found by their printed headers.
+   Part 4 symbols are resized to the shaded strip in their boxes; `tuning.json` overrides that.
 5. Judge it: `python3 -m hwfont.compare build/library.json filled/part3.pdf sheets/part3-marks-and-lines.manifest.json build/blind-test.pdf`
 6. Correct any sizes by eye in `filled/tuning.json`, for example `{"scale": {"g_theta": 1.5, "p_period": 0.8}}`,
    then rebuild.

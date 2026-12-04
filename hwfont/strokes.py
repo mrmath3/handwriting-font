@@ -57,11 +57,32 @@ def bounds(path):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def read_strokes(pdf):
-    """Return a list per page of strokes, each a path in top-left page coordinates."""
+def sheet_pages(doc, man):
+    """Which page of the export holds each manifest page. An export with extra or reordered
+    pages (a whole notebook, several sheets at once) is matched by the printed page headers."""
+    total = len(man["pages"])
+    heads = [" ".join(page.get_text().split()) for page in doc]
+    found = []
+    for i in range(total):
+        hits = [n for n, text in enumerate(heads)
+                if man["title"] in text and f"page {i + 1} of {total}" in text]
+        if len(hits) > 1:
+            hits = [n for n in hits if any(a.type[1] == "Ink" for a in doc[n].annots() or [])]
+        if len(hits) != 1:
+            if len(doc) == total:
+                return list(range(total))
+            raise SystemExit(f"Cannot find page {i + 1} of '{man['title']}' exactly once in this export. "
+                             "Export the whole sheet.")
+        found.append(hits[0])
+    return found
+
+
+def read_strokes(pdf, man=None):
+    """Return a list per page of strokes, each a path in top-left page coordinates.
+    With a manifest, the list follows the manifest's pages."""
     doc = fitz.open(pdf)
     pages = []
-    for page in doc:
+    for page in (doc if man is None else [doc[n] for n in sheet_pages(doc, man)]):
         height = page.rect.height
         strokes = []
         for annot in page.annots() or []:
@@ -93,7 +114,7 @@ def read_strokes(pdf):
 def collect_lines(filled_pdf, manifest_path):
     """The whole handwritten lines: [{key, text, tall, strokes, centers}], baseline at y = 0, y up."""
     man = json.loads(Path(manifest_path).read_text())
-    pages = read_strokes(filled_pdf)
+    pages = read_strokes(filled_pdf, man)
     out = []
     for page in man["pages"]:
         for row in page["rows"]:
@@ -118,9 +139,7 @@ def collect_lines(filled_pdf, manifest_path):
 def collect(filled_pdf, manifest_path):
     """Group strokes by box. Returns (samples, stray_count, empty_required_boxes)."""
     man = json.loads(Path(manifest_path).read_text())
-    pages = read_strokes(filled_pdf)
-    if len(pages) != len(man["pages"]):
-        raise SystemExit("Page count differs from the template. Export the whole sheet, unchanged.")
+    pages = read_strokes(filled_pdf, man)
     if not any(pages):
         raise SystemExit("No vector pen strokes found. This export is flattened; use hwfont.extract instead.")
     samples, stray, empty = [], 0, []
@@ -152,6 +171,7 @@ def collect(filled_pdf, manifest_path):
                 "stub": None if not stub else [round(stub["x"] - c["x"], 3), round(stub["right"] - c["x"], 3),
                                                stub["size"]],
                 "key": row["key"], "ref": row["ref"], "i": c["i"], "strokes": paths, "centers": centers,
+                "fit": row.get("fit"),
                 "bbox": [min(b[0] for b in allb), min(b[1] for b in allb),
                          max(b[2] for b in allb), max(b[3] for b in allb)]})
     return samples, stray, empty
